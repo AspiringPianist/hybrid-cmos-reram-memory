@@ -1,6 +1,6 @@
 ---
 
-# Hybrid CMOS-ReRAM Memory Controller 🧠💾
+# Hybrid CMOS-ReRAM Memory Controller
 
 **Team:** Memgrid Architects
 **Focus:** AI Inference Edge Storage
