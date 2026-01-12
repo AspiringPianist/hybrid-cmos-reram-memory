@@ -1,7 +1,7 @@
 # Hybrid CMOS-ReRAM Memory Controller
 
 **Team:** Memgrid Architects
-**Focus:** AI Inference Edge Storage
+**Focus:** AI Inference Edge Storage / General Purpose Ultra Low Power Storage
 
 ## Project Overview
 
