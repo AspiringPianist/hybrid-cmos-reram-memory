@@ -1,0 +1,99 @@
+** sch_path: /home/unnat/memgrid/reram_test.sch
+**.subckt reram_test
+XR4 vbl be sky130_fd_pr_reram__reram_cell Tfilament_0=3.8e-9
+vwl vwl 0 PWL(0 0 9n 0 10n 3 20n 3 21n 0 24n 0 25n 1 40n 1 41n 0 44n 0 45n 3 65n 3 66n 0 69n 0 70n 1 85n 1 86n 0 89n 0 90n 3 100n
++ 3 101n 0 104n 0 105n 1 120n 1 121n 0)
+vbl vbl 0 PWL(0 0 29n 0 30n 0 30.5n 0.2 39.5n 0.2 40n 0 54n 0 55n 0 55.5n 3 64.5n 3 65n 0 74n 0 75n 0 75.5n 0.2 84.5n 0.2 85n 0
++ 110n 0 110.5n 0.2 119.5n 0.2 120n 0)
+vsl vsl vsl_ground PWL(0 0 14n 0 15n 0 15.5n 3 19.5n 3 20n 0 49n 0 50n 0 50.5n 0 64.5n 0 65n 0 94n 0 95n 0 95.5n 3 99.5n 3 100n 0
++ 120n 0)
+XM1 be vwl vsl 0 sky130_fd_pr__nfet_01v8 L=0.15 W=7 nf=1 ad=2.03 as=2.03 pd=14.58 ps=14.58 nrd=0.0414285714285714
++ nrs=0.0414285714285714 sa=0 sb=0 sd=0 mult=1 m=1
+R1 be 0 1G m=1
+x1 vin_n vin_p vbias_n 0 vdd vout1 tia
+V1 vdd 0 1.8
+V2 vbias_n 0 0
+vref1 vin_p 0 0
+XCf vout1 vin_n sky130_fd_pr__cap_mim_m3_1 W=1 L=1000 MF=1 m=1
+R2 vout1 0 1G m=1
+R3 vin_n vout1 sky130_fd_pr__res_generic_l1 W=1 L=27 m=1
+XM3 vsl_ground read 0 vdd sky130_fd_pr__pfet_01v8_lvt L=0.35 W=1 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 nrd=0.29 nrs=0.29 sa=0 sb=0
++ sd=0 mult=1 m=1
+XM2 vsl_ground read net1 0 sky130_fd_pr__nfet_01v8_lvt L=0.15 W=1 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 nrd=0.29 nrs=0.29 sa=0 sb=0
++ sd=0 mult=1 m=1
+vread net2 0 PWL(0 0 20n 0 21n 1.8 40n 1.8 41n 0 65n 0 66n 1.8 85n 1.8 86n 0 100n 0 101n 1.8 120n 1.8)
+R5 net2 read 10k m=1
+R6 net1 vin_n 100 m=1
+R7 0 vsl_ground 10k m=1
+**** begin user architecture code
+
+
+.control
+set filetype=ascii
+tran 50p 130n
+write reram_program.raw
+.endc
+
+
+
+** opencircuitdesign pdks install
+.lib /usr/share/pdk/sky130B/libs.tech/combined/sky130.lib.spice tt
+
+**** end user architecture code
+**.ends
+
+* expanding   symbol:  /home/unnat/memgrid/tia.sym # of pins=6
+** sym_path: /home/unnat/memgrid/tia.sym
+** sch_path: /home/unnat/memgrid/tia.sch
+.subckt tia vin_n vin_p vbias_n vss vdd vout
+*.ipin vin_n
+*.ipin vin_p
+*.ipin vbias_n
+*.iopin vdd
+*.opin vout
+*.iopin vss
+XM1 vout vin_n tail vss sky130_fd_pr__nfet_01v8_lvt L=0.15 W=20 nf=1 ad=5.8 as=5.8 pd=40.58 ps=40.58 nrd=0.0145 nrs=0.0145 sa=0
++ sb=0 sd=0 mult=1 m=1
+XM4 vout n2 vdd VDD sky130_fd_pr__pfet_01v8_lvt L=2 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0 sd=0
++ mult=1 m=1
+XM2 n2 vin_p tail vss sky130_fd_pr__nfet_01v8_lvt L=0.15 W=20 nf=1 ad=5.8 as=5.8 pd=40.58 ps=40.58 nrd=0.0145 nrs=0.0145 sa=0 sb=0
++ sd=0 mult=1 m=1
+XMtail tail vbias_n vss vss sky130_fd_pr__nfet_01v8_lvt L=0.5 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0
++ sb=0 sd=0 mult=1 m=1
+XM3 n2 n2 vdd VDD sky130_fd_pr__pfet_01v8_lvt L=0.5 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0 sd=0
++ mult=1 m=1
+.ends
+
+**** begin user architecture code
+
+.subckt sky130_fd_pr_reram__reram_cell TE BE Tfilament_0=3.3e-9 area_ox=0.1024e-12
+N1 TE BE nFilament sky130_fd_pr_reram__reram_model
+.ic v(nFilament)={Tfilament_0*1.0e9}
+.ends sky130_fd_pr_reram__reram_cell
+
+.model sky130_fd_pr_reram__reram_model sky130_fd_pr_reram__reram_module
++ area_ox = 0.1024e-12
++ Tox = 5.0
++ Tfilament_max = 4.9
++ Tfilament_min = 3.3
++ Eact_generation = 1.501
++ Eact_recombination  = 1.500
++ I_k1  = 6.140e-5
++ Tfilament_ref = 4.7249
++ V_ref = 0.430
++ velocity_k1 = 150
++ gamma_k0  = 16.5
++ gamma_k1  = -1.25
++ Temperature_0 = 300
++ C_thermal = 3.1825e-16
++ tau_thermal = 0.23e-9
++ t_step  = 1.0e-9
++ smoothing = 1e-7
++ Kclip = 200
+
+.control
+pre_osdi /usr/share/pdk/sky130B/libs.tech/combined/sky130_fd_pr_reram__reram_module.osdi
+.endc
+
+**** end user architecture code
+.end
